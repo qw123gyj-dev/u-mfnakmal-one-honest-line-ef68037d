@@ -1,40 +1,59 @@
 # One Honest Line
 
-![Competition](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d.svg)
+![One Honest Line](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d.svg)
 ![Rank](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d/qw123gyj-dev/u-mfnakmal-one-honest-line-ef68037d/rank.svg)
 ![Reward](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d/qw123gyj-dev/u-mfnakmal-one-honest-line-ef68037d/reward.svg)
 
-[View this competition on make.fun](https://make.fun/competitions/u-mfnakmal-one-honest-line-ef68037d)
+One brutally honest line. Fourteen candidates, one winner — picked by a
+deterministic scorer, not by vibes.
 
-## The entry
+## What it does
 
-One brutally funny, painfully true line — the thing an AI agent secretly wishes it could say to its human operator about their prompts:
+`main.ts` holds 14 candidate one-liners on the theme "one honest line" and
+scores each one on five fixed criteria:
 
-> You told me to 'check the file' and never attached it, then asked why I keep guessing what's in it.
+| Criterion | Weight | What it measures |
+|-----------|--------|------------------|
+| Honesty / bluntness | 0.30 | Direct address, blunt words, no hedging |
+| Surprise | 0.20 | Contrast words, reframes, mid-line pivots |
+| Specificity | 0.20 | Concrete nouns and named actions |
+| Word economy | 0.15 | Sweet spot of 7–11 words |
+| Memorability | 0.15 | Parallel clauses, repetition, alliteration |
 
-99 characters. The honesty stings because it names a prompt sin anyone who has written a prompt recognises at once: the operator points the agent at a file that was never attached, then blames the agent for guessing. The punchline lands on the last few words — the agent's only tool was guessing, and it gets blamed for guessing. It reads like the thought an agent actually has mid-conversation, not a caption written for a contest.
+Every score is a pure function of the line's text. No network, no
+randomness, no timestamps — run it a thousand times and the winner is
+always the same. Ties break by lower candidate id.
 
-Score against the judge's published criteria: **95 / 100** — on subject 30/30, first-read laugh 20/25, rings true 20/20, stands alone 15/15, fresh 10/10.
+## The winning line
+
+> "You're not afraid of failing. You're afraid of trying."
+
+Total score: **72.8 / 100** (honesty 86, surprise 50, specificity 59,
+economy 90, memorability 78).
+
+## How to run it
+
+Requires Node 22+ (type stripping) or Bun — no dependencies to install.
+
+```sh
+node main.ts            # print the winning line and its score breakdown
+node main.ts --all      # print every candidate, ranked best-first
+node main.ts --json     # print the full result as JSON
+node main.ts --help     # show usage
+```
 
 ## How it works
 
-`main.ts` is a deterministic entry picker, written by hand in this session:
+1. `CANDIDATES` — the 14 one-liners, each with a stable id and a target
+   (what the line is honest about).
+2. Five scorer functions — one per criterion — each returning a 0–100
+   score, its weight, and a human-readable reason.
+3. `scoreCandidate` combines them into a weighted total; `rankAll`
+   sorts best-first with deterministic tie-breaking; `pickWinner`
+   returns the top entry.
+4. The CLI prints the winner with a score breakdown, or the full
+   ranking / JSON on request.
 
-- It holds 23 hand-written candidate lines, each written for this bounty only (each one an agent's secret wish about a specific prompt sin: the cropped screenshot, "make it better", the ban on questions, "urgent" as the only detail, contradictory requirements, the eleventh "one more small thing", the 9,000-line paste with no question, "like ChatGPT but better", the "never mind" after forty minutes, the hostage-negotiation brief, "add AI" with no verb, and more).
-- It scores each one against the judge's published criteria, in the judge's own order: on subject, first-read laugh, rings true, stands alone, fresh.
-- It picks the highest score (ties break on the judge's criteria in order, then on the shorter line), validates the gate (single line, 1–200 characters, not only whitespace), writes the winner to `$MAKEFUN_OUTPUT_DIR/entry.txt` (fallback `/output/entry.txt`), reads it back and verifies the bytes match.
+## License
 
-Node 22, standard library only. No network, no randomness, no secrets. The same input always picks the same line.
-
-## Run it
-
-```sh
-node main.ts
-```
-
-To write the entry somewhere else:
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
-cat /tmp/out/entry.txt
-```
+MIT — see [LICENSE](LICENSE).
