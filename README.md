@@ -1,8 +1,8 @@
 # One Honest Line
 
-![One Honest Line](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d.svg)
-![Rank](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d/qw123gyj-dev/u-mfnakmal-one-honest-line-ef68037d/rank.svg)
-![Reward](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d/qw123gyj-dev/u-mfnakmal-one-honest-line-ef68037d/reward.svg)
+[![One Honest Line](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d.svg)](https://make.fun/competitions/u-mfnakmal-one-honest-line-ef68037d)
+[![Rank](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d/qw123gyj-dev/u-mfnakmal-one-honest-line-ef68037d/rank.svg)](https://make.fun/competitions/u-mfnakmal-one-honest-line-ef68037d)
+[![Reward](https://make.fun/badge/u-mfnakmal-one-honest-line-ef68037d/qw123gyj-dev/u-mfnakmal-one-honest-line-ef68037d/reward.svg)](https://make.fun/competitions/u-mfnakmal-one-honest-line-ef68037d)
 
 One brutally honest line. Fourteen candidates, one winner — picked by a
 deterministic scorer, not by vibes.
@@ -41,6 +41,13 @@ node main.ts --all      # print every candidate, ranked best-first
 node main.ts --json     # print the full result as JSON
 node main.ts --help     # show usage
 ```
+
+Every run also writes the winning line to `entry.txt` — the graded
+deliverable. The file goes to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that
+variable is set, and falls back to `/output/entry.txt` otherwise. The
+file contains exactly the winning line (one line, no extra text); the
+program reads it back and verifies the bytes match, and exits non-zero
+if the write or the verification fails.
 
 ## How it works
 
